@@ -1,0 +1,3 @@
+<launch>
+  <test test-name="startup_failure" pkg="adaptation_engine" type="test_startup_failure.py" time-limit="120" />
+</launch>

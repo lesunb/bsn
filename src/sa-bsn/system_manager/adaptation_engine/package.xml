@@ -29,4 +29,7 @@
   <export>
   </export>
   
+  <test_depend>rostest</test_depend>
+  <test_depend>rospy</test_depend>
+  <test_depend>enactor</test_depend>
 </package>

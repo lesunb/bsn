@@ -43,3 +43,7 @@ ADD_DEPENDENCIES(cost_engine messages_generate_messages_cpp)
 
 #INSTALL(DIRECTORY include/${PROJECT_NAME}/
 #        DESTINATION ${CATKIN_PACKAGE_INCLUDE_DESTINATION})
+if(CATKIN_ENABLE_TESTING)
+  find_package(rostest REQUIRED)
+  add_rostest(test/startup_failure.launch)
+endif()
