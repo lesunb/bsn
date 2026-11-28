@@ -79,4 +79,19 @@ def request_current_vital_sign_value(request):
 def vital_sign_value_within_valid_range(request):
     vital_sign = request.getfixturevalue('vital sign')
     sensor_type = vital_sign_service_key[vital_sign]
-    assert patient_response[sensor_type] is not None, "/getPatientData service returned null response for {}".format(sensor_type)
+    value = patient_response[sensor_type]
+    assert value is not None, "/getPatientData service returned null response for {}".format(sensor_type)
+    value = float(value)
+    bounds = []
+    for label in ('HighRisk0', 'MidRisk0', 'LowRisk', 'MidRisk1', 'HighRisk1'):
+        configured = rospy.get_param('/{}_{}'.format(sensor_type, label))
+        if hasattr(configured, "split"):
+            configured = configured.split(',')
+        lower, upper = [float(item) for item in configured]
+        if (lower, upper) != (-1.0, -1.0):
+            bounds.extend((lower, upper))
+    assert bounds, "No valid configured range for {}".format(sensor_type)
+    assert value != 0.0, "{} still has the ungenerated initial value 0.0".format(sensor_type)
+    assert min(bounds) <= value <= max(bounds), (
+        "{} reading {} outside configured range [{}, {}]".format(
+            sensor_type, value, min(bounds), max(bounds)))
