@@ -24,8 +24,14 @@ TEST(EngineShutdown, ActiveLoopReturnsAfterShutdown) {
     int argc = 0;
     char **argv = NULL;
     EngineLoopProbe engine(argc, argv);
+    ros::NodeHandle handle;
     ASSERT_TRUE(ros::ok());
-    EXPECT_NO_THROW(EXPECT_EQ(0, engine.run()));
+    try {
+        EXPECT_EQ(0, engine.run());
+    } catch (const std::exception &error) {
+        FAIL() << "Engine run failed before completing shutdown: " << error.what()
+               << "; monitor calls=" << engine.calls;
+    }
     EXPECT_EQ(1, engine.calls);
     EXPECT_TRUE(engine.torn_down);
 }
