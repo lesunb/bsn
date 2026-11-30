@@ -12,7 +12,7 @@
 #include "libbsn/processor/Processor.hpp"
 #include "libbsn/utils/utils.hpp"
 
-#include "component/CentralHub.hpp" 
+#include "component/CentralHub.hpp"
 
 #include "archlib/target_system/Component.hpp"
 #include "archlib/AdaptationCommand.h"
@@ -21,7 +21,7 @@
 #include "messages/TargetSystemData.h"
 
 class G4T1 : public CentralHub {
-    
+
     public:
         G4T1(int &argc, char **argv, const std::string &name);
         virtual ~G4T1();
@@ -36,7 +36,7 @@ class G4T1 : public CentralHub {
 
     public:
         virtual void setUp();
-        virtual void tearDown();   
+        virtual void tearDown();
 
         virtual void collect(const messages::SensorData::ConstPtr& sensor_data);
         virtual void process();
@@ -70,4 +70,4 @@ class G4T1 : public CentralHub {
         bool lost_packt;
 };
 
-#endif 
+#endif

@@ -30,3 +30,17 @@ SET(data_access-src "${CMAKE_CURRENT_SOURCE_DIR}/src/DataAccess.cpp")
 ADD_EXECUTABLE (data_access  "${CMAKE_CURRENT_SOURCE_DIR}/apps/data_access.cpp" ${${PROJECT_NAME}-src} ${data_access-src})
 TARGET_LINK_LIBRARIES (data_access PRIVATE ${catkin_LIBRARIES} ${LIBRARIES})
 ADD_DEPENDENCIES(data_access messages_generate_messages_cpp)
+
+###########################################################################
+# Tests.
+if(CATKIN_ENABLE_TESTING)
+  find_package(ros_pytest QUIET)
+  if(ros_pytest_FOUND)
+    find_package(rostest REQUIRED)
+
+    add_rostest(test/unit/test_data_access.launch
+      ARGS "test_pythonpath:=${CATKIN_DEVEL_PREFIX}/${CATKIN_GLOBAL_PYTHON_DESTINATION}")
+  else()
+    message(STATUS "ros_pytest absent: skipping Python ROS tests; see README.md")
+  endif()
+endif()
