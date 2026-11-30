@@ -43,3 +43,16 @@ ADD_DEPENDENCIES(cost_engine messages_generate_messages_cpp)
 
 #INSTALL(DIRECTORY include/${PROJECT_NAME}/
 #        DESTINATION ${CATKIN_PACKAGE_INCLUDE_DESTINATION})
+if(CATKIN_ENABLE_TESTING)
+  find_package(rostest REQUIRED)
+  add_rostest_gtest(engine_parameter_return_test test/engine_parameter_return.launch
+    test/engine_parameter_return_test.cpp src/Engine.cpp)
+  if(TARGET engine_parameter_return_test)
+    target_link_libraries(engine_parameter_return_test ${catkin_LIBRARIES} ${LIBRARIES})
+    add_dependencies(engine_parameter_return_test ${catkin_EXPORTED_TARGETS})
+    # Detect reaching the end of a non-void callback in the negative control.
+    set_target_properties(engine_parameter_return_test PROPERTIES
+      COMPILE_FLAGS "-fsanitize=return -fno-sanitize-recover=return"
+      LINK_FLAGS "-fsanitize=return -fno-sanitize-recover=return")
+  endif()
+endif()
