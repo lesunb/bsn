@@ -43,3 +43,12 @@ ADD_DEPENDENCIES(cost_engine messages_generate_messages_cpp)
 
 #INSTALL(DIRECTORY include/${PROJECT_NAME}/
 #        DESTINATION ${CATKIN_PACKAGE_INCLUDE_DESTINATION})
+if(CATKIN_ENABLE_TESTING)
+  find_package(rostest REQUIRED)
+  add_rostest_gtest(engine_loop_shutdown_test test/engine_loop_shutdown.launch
+    test/engine_loop_shutdown_test.cpp src/Engine.cpp)
+  if(TARGET engine_loop_shutdown_test)
+    target_link_libraries(engine_loop_shutdown_test ${catkin_LIBRARIES} ${LIBRARIES})
+    add_dependencies(engine_loop_shutdown_test ${catkin_EXPORTED_TARGETS})
+  endif()
+endif()
