@@ -23,6 +23,16 @@ INCLUDE_DIRECTORIES(${catkin_INCLUDE_DIRS})
 INCLUDE_DIRECTORIES(include)
 
 ###########################################################################
+if(CATKIN_ENABLE_TESTING)
+  find_package(rostest REQUIRED)
+  add_rostest_gtest(controller_margin_test test/unit/controller_margin_test.launch
+    test/unit/controller_margin_test.cpp src/Controller.cpp src/Enactor.cpp)
+  if(TARGET controller_margin_test)
+    target_link_libraries(controller_margin_test ${catkin_LIBRARIES})
+    add_dependencies(controller_margin_test ${catkin_EXPORTED_TARGETS})
+  endif()
+endif()
+
 # Build this project.
 FILE(GLOB ${PROJECT_NAME}-src "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
 
