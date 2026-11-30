@@ -58,3 +58,11 @@ INSTALL(TARGETS ${PROJECT_NAME}
 
 INSTALL(DIRECTORY include/${PROJECT_NAME}/
         DESTINATION ${CATKIN_PACKAGE_INCLUDE_DESTINATION})
+
+if(CATKIN_ENABLE_TESTING)
+  find_package(rostest REQUIRED)
+  add_executable(shutdown_probe test/shutdown_probe.cpp)
+  target_link_libraries(shutdown_probe ${PROJECT_NAME} ${catkin_LIBRARIES})
+  add_dependencies(shutdown_probe ${catkin_EXPORTED_TARGETS})
+  add_rostest(test/shutdown_signals.launch DEPENDENCIES shutdown_probe)
+endif()
