@@ -43,3 +43,12 @@ ADD_DEPENDENCIES(cost_engine messages_generate_messages_cpp)
 
 #INSTALL(DIRECTORY include/${PROJECT_NAME}/
 #        DESTINATION ${CATKIN_PACKAGE_INCLUDE_DESTINATION})
+if(CATKIN_ENABLE_TESTING)
+  find_package(rostest REQUIRED)
+  add_rostest_gtest(reliability_cycles_test test/reliability_cycles.launch
+    test/reliability_cycles_test.cpp src/Engine.cpp src/ReliabilityEngine.cpp)
+  if(TARGET reliability_cycles_test)
+    target_link_libraries(reliability_cycles_test ${catkin_LIBRARIES} ${LIBRARIES})
+    add_dependencies(reliability_cycles_test ${catkin_EXPORTED_TARGETS})
+  endif()
+endif()

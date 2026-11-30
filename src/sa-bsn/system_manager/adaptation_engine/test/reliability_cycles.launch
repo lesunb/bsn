@@ -1,0 +1,3 @@
+<launch>
+  <test test-name="reliability_cycles" pkg="adaptation_engine" type="reliability_cycles_test" time-limit="30" />
+</launch>
