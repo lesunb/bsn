@@ -1,0 +1,3 @@
+<launch>
+  <test test-name="shutdown_signals" pkg="archlib" type="test_shutdown_signals.py" time-limit="60" />
+</launch>
