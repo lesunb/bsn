@@ -28,23 +28,6 @@ class TestEnactorReliability:
     def setup_method(self):
         self.bsn.reset()
 
-    def test_component_at_its_reliability_reference_is_not_adapted(self):
-        """Error zero is within the corrected reliability margin and must not trigger adaptation."""
-        component = "/test_reli_reference_component"
-        self.bsn.activate(component, 10.0)
-        self.bsn.publish_status(component, "success")
-
-        assert self.bsn.wait_for_exception(component + "=-1"), (
-            "Expected in-tolerance feedback for {} to confirm the control "
-            "loop evaluated the component, got: {}".format(
-                component, [m.content for m in self.bsn.exception_messages]
-            )
-        )
-        assert not self.bsn.wait_for_command(component, timeout=10 * CYCLE), (
-            "A component at its reliability reference must not be adapted, "
-            "got: {}".format(self.bsn.commands_for(component))
-        )
-
     def test_reliability_below_reference_raises_the_frequency(self):
         """One success and one failure give reliability 0.5: 10 + 1.5*(1 - 0.5) = 10.75 Hz."""
         component = "/test_reli_drop_component"

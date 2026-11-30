@@ -68,15 +68,15 @@ ADD_EXECUTABLE(g4t1 "${CMAKE_CURRENT_SOURCE_DIR}/apps/g4t1.cpp" ${${PROJECT_NAME
 TARGET_LINK_LIBRARIES(g4t1 ${catkin_LIBRARIES} ${LIBRARIES})
 ADD_DEPENDENCIES(g4t1 messages_generate_messages_cpp)
 
-SET(patient_data_service-test "${CMAKE_CURRENT_SOURCE_DIR}/test/patient_data_service.cpp")
-add_executable(patient_data_service "${CMAKE_CURRENT_SOURCE_DIR}/test/patient_data_service.cpp" ${${PROJECT_NAME}-test} ${patient_data_service-test})
-target_link_libraries(patient_data_service
-  ${catkin_LIBRARIES}
-  ${LIBRARIES}
-)
-ADD_DEPENDENCIES(patient_data_service messages_generate_messages_cpp)
-
 if (CATKIN_ENABLE_TESTING)
+  SET(patient_data_service-test "${CMAKE_CURRENT_SOURCE_DIR}/test/patient_data_service.cpp")
+  add_executable(patient_data_service "${CMAKE_CURRENT_SOURCE_DIR}/test/patient_data_service.cpp" ${${PROJECT_NAME}-test} ${patient_data_service-test})
+  target_link_libraries(patient_data_service
+    ${catkin_LIBRARIES}
+    ${LIBRARIES}
+  )
+  ADD_DEPENDENCIES(patient_data_service messages_generate_messages_cpp)
+
   if (CMAKE_CXX_COMPILER_ID MATCHES "Clang")
     message(STATUS "Test build com Clang: habilitando Source-based Coverage")
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fprofile-instr-generate -fcoverage-mapping -O0 -fno-inline")

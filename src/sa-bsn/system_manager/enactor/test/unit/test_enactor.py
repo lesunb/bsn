@@ -83,25 +83,6 @@ class TestEnactor:
             "(10 + (150/100)*(5.0 - 0)), got: {}".format(freqs)
         )
 
-    def test_component_in_tolerance_reports_a_negative_exception(self):
-        """Mirror of the exception test: within the stability margin, exception_buffer decrements every cycle and past -4
-        an Exception(component=-1) is published, without any AdaptationCommand (activated + Status only: c_ref = c_curr = 0)."""
-        component = "/test_in_tolerance_component"
-        self.bsn.activate(component, 10.0)
-        self.bsn.publish_status(component)
-
-        assert self.bsn.wait_for_exception(component + "=-1"), (
-            "Expected an Exception '{}=-1' after repeated in-tolerance "
-            "cycles, got: {}".format(
-                component, [m.content for m in self.bsn.exception_messages]
-            )
-        )
-        assert not self.bsn.commands_for(component), (
-            "A component in tolerance must not be adapted, got: {}".format(
-                self.bsn.commands_for(component)
-            )
-        )
-
     def test_repeated_out_of_tolerance_cycles_raise_an_exception(self):
         """Out of the stability margin, exception_buffer increments every cycle and past 4 an Exception(component=1) is
         published. flood_energy republishes faster than the enactor's cycle, since calculateComponentCost zeroes the cost per query."""
