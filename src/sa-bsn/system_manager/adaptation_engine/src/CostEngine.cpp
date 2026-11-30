@@ -19,6 +19,7 @@ CostEngine::~CostEngine() {}
 
 void CostEngine::setUp() {
     Engine::setUp();
+    if (!ros::ok()) return;
     ros::NodeHandle handle;
     handle.getParam("setpoint", setpoint);
 	handle.getParam("offset", offset);
