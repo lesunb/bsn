@@ -1,0 +1,4 @@
+<launch>
+  <include file="$(find component)/test/patient_parameters.launch" />
+  <node name="patient" pkg="patient" type="patient" output="log" />
+</launch>
